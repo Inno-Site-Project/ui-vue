@@ -7,8 +7,11 @@ const { version: _, ...rest } = ui;
 const components = Object.fromEntries(Object.entries(rest).filter(([k]) => /^[A-Z]/.test(k)));
 /** Страница из шаблона: как в проекте. */
 const page = (template, setup = () => ({})) => mount(defineComponent({ components, template: `<main>${template}</main>`, setup }), { attachTo: document.body });
-const settle = async () => {
+const find = (css) => document.querySelector(css);
+/** Даёт окнам и спискам дорисоваться. С условием ждёт его, сколько бы ни занимала загруженная машина. */
+const settle = async (ready = () => true) => {
   for (let i = 0; i < 4; i++) await nextTick();
+  await vi.waitUntil(ready, { timeout: 4000, interval: 10 });
   await new Promise((done) => setTimeout(done, 30));
 };
 let warn;
@@ -94,12 +97,12 @@ test("список: варианты из option, пустое значение 
   const trigger = w.find("[role=combobox]");
   expect(trigger.text()).toBe("Любой");
   await trigger.trigger("keydown", { key: "Enter" });
-  await settle();
+  await settle(() => find("[role=option]"));
   const options = [...document.querySelectorAll("[role=option]")];
   expect(options.map((o) => o.textContent)).toEqual(["Любой", "Самарканд", "Бухара"]);
   expect(document.body.textContent).toContain("Области");
   options[2].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-  await settle();
+  await settle(() => v.value);
   expect(v.value).toBe("Бухара");
   expect(trigger.text()).toBe("Бухара");
 });
@@ -110,14 +113,13 @@ test("поиск по списку и несколько вариантов", as
   const options = [{ value: "a", label: "Ташкент" }, { value: "b", label: "Бухара" }, { value: "c", label: "Нельзя", disabled: true }];
   const w = page(`<Combobox v-model="one" :options="options" /><MultiSelect v-model="many" :options="options" />`, () => ({ one, many, options }));
   await w.findAll("button")[0].trigger("click");
-  await settle();
+  await settle(() => find("[role=option]"));
   const search = document.querySelector("input[role=combobox]");
   search.value = "бух";
   search.dispatchEvent(new Event("input"));
-  await settle();
-  expect(document.querySelectorAll("[role=option]").length).toBe(1);
+  await settle(() => document.querySelectorAll("[role=option]").length === 1);
   search.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
-  await settle();
+  await settle(() => one.value);
   expect(one.value).toBe("b");
   await w.find("[aria-label='Убрать: Ташкент']").trigger("click");
   expect(many.value).toEqual([]);
@@ -150,7 +152,7 @@ test("дата: календарь, границы и язык", async () => {
   const w = page(`<UiLocaleProvider locale="en"><DatePicker v-model="d" min="2026-12-10" /></UiLocaleProvider>`, () => ({ d }));
   expect(w.text()).toBe("December 20, 2026");
   await w.find("button").trigger("click");
-  await settle();
+  await settle(() => find("[role=dialog] button"));
   const day = (n) => [...document.querySelectorAll("button")].filter((b) => b.textContent === String(n));
   expect(day(9)[0].disabled).toBe(true);
   day(25)[0].click();
@@ -163,15 +165,15 @@ test("окно открывается, подтверждение ждёт сл�
   const yes = vi.fn();
   page(`<ConfirmDialog v-model:open="open" title="Удалить?" type-to-confirm="ДА" @confirm="yes" />`, () => ({ open, yes }));
   open.value = true;
-  await settle();
+  await settle(() => find("[role=alertdialog] input"));
   const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Подтвердить");
   expect(button.disabled).toBe(true);
   const input = document.querySelector("[role=alertdialog] input");
   input.value = "ДА";
   input.dispatchEvent(new Event("input"));
-  await settle();
+  await settle(() => !button.disabled);
   button.click();
-  await settle();
+  await settle(() => !open.value);
   expect(yes).toHaveBeenCalledOnce();
   expect(open.value).toBe(false);
 });
@@ -180,7 +182,7 @@ test("меню: пункт-ссылка получает значок и под�
   const pick = vi.fn();
   const w = page(`<DropdownMenu><DropdownMenuTrigger>Ещё</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem as-child shortcut="G"><a href="/go">Перейти</a></DropdownMenuItem><DropdownMenuItem @select="pick">Выбрать</DropdownMenuItem></DropdownMenuContent></DropdownMenu>`, () => ({ pick }));
   await w.find("button").trigger("keydown", { key: "Enter" });
-  await settle();
+  await settle(() => find("[role=menuitem]"));
   const [link, item] = document.querySelectorAll("[role=menuitem]");
   expect([link.tagName, link.getAttribute("href"), link.textContent]).toEqual(["A", "/go", "ПерейтиG"]);
   item.click();

@@ -5,8 +5,11 @@ import * as ui from "@innomart/corporate-ui-vue";
 
 const components = Object.fromEntries(Object.entries(ui).filter(([k]) => /^[A-Z]/.test(k)));
 const page = (template, setup = () => ({})) => mount(defineComponent({ components, template: `<main>${template}</main>`, setup }), { attachTo: document.body });
-const settle = async () => {
+const find = (css) => document.querySelector(css);
+/** Даёт окнам и спискам дорисоваться. С условием ждёт его, сколько бы ни занимала загруженная машина. */
+const settle = async (ready = () => true) => {
   for (let i = 0; i < 4; i++) await nextTick();
+  await vi.waitUntil(ready, { timeout: 4000, interval: 10 });
   await new Promise((done) => setTimeout(done, 30));
 };
 let warn;
@@ -34,9 +37,9 @@ test("поле, список и ошибка связаны подписью", a
   expect(w.find("label").attributes("for")).toBe(trigger.attributes("id"));
   expect(trigger.attributes("aria-invalid")).toBe("true");
   await trigger.trigger("keydown", { key: "Enter" });
-  await settle();
+  await settle(() => find("[role=option]"));
   document.querySelector("[role=option]").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-  await settle();
+  await settle(() => v.value);
   expect(v.value).toBe("a");
   expect(trigger.text()).toBe("Сайт");
 });
@@ -54,25 +57,24 @@ test("флажок и переключатель с подписью", async () 
 test("карточка возможности открывает подробности", async () => {
   const w = page(`<FeatureCard title="Хостинг" text="Серверы"><template #details><b>Подробно</b></template></FeatureCard>`);
   await w.find("[aria-label='Хостинг: Подробнее']").trigger("click");
-  await settle();
+  await settle(() => find("[role=dialog] b"));
   expect(document.querySelector("[role=dialog] b").textContent).toBe("Подробно");
 });
 
 test("меню телефона закрывается после перехода", async () => {
   const w = page(`<Header logo="INNO" :nav="[{ label: 'Услуги', children: [{ label: 'Хостинг', href: '#h' }] }, { label: 'О нас', href: '#a' }]" />`);
   await w.find("[aria-label=Меню]").trigger("click");
-  await settle();
+  await settle(() => find("[role=dialog] a"));
   const link = [...document.querySelectorAll("[role=dialog] a")].find((a) => a.textContent === "О нас");
   link.click();
-  await settle();
-  expect(document.querySelector("[role=dialog]")).toBe(null);
+  await settle(() => !find("[role=dialog]"));
 });
 
 test("тема выбирается в меню", async () => {
   const theme = ref("light");
   const w = page(`<ThemeMenu v-model="theme" />`, () => ({ theme }));
   await w.find("button").trigger("keydown", { key: "Enter" });
-  await settle();
+  await settle(() => find("[role=menuitem]"));
   document.querySelectorAll("[role=menuitem]")[1].click();
   await settle();
   expect(theme.value).toBe("dark");
