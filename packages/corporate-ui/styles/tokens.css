@@ -1,0 +1,163 @@
+/* Собрано из uikit/tokens командой npm run build. Руками не править. */
+/*
+ * InnoMart Corporate UI: квадратный вид сайта innomart.uz.
+ * Прямые углы, шапка 48px, заголовки Unbounded обычной толщины, текст Onest, оранжевый для действий.
+ * Скруглены только окно (16px), поля и кнопка формы (8px), как на самом сайте.
+ *
+ * Для интерфейсов продуктов InnoMart есть вторая библиотека: @innomart/ui.
+ *
+ * Подключение исходников в монорепозитории (Tailwind v4):
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "@innomart/corporate-ui-vue/styles/tokens.css";
+ * и @source на папку src этого пакета. Пакету npm Tailwind не нужен: scripts/atomic.mjs собирает готовый CSS,
+ * а переменные ниже получают там приставку --ic-.
+ * Шрифты: Onest 400–700 (переменная --font-ui) и Unbounded 400–500 (--font-title), через next/font или Google Fonts.
+ */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --brand: #ff6900;
+  --brand-hover: #fe6703e6;
+  --brand-strong: #d35603;          /* мелкий оранжевый текст на светлом */
+  --brand-deep: #aa4403;            /* начало градиента заголовка */
+  --brand-foreground: #ffffff;
+  --brand-soft: color-mix(in srgb, var(--brand) 20%, transparent);
+
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted-foreground: #52525c;
+  --surface: #f5f5f5;               /* плашки, карточки */
+  --surface-2: #ebebeb;             /* наведение на плашку */
+  --popover: #ffffff;
+  --border: #e4e4e7;
+  --input: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --ring: var(--brand);
+  --overlay: rgb(0 0 0 / 0.5);
+
+  --ink: #27272a;                   /* тёмная кнопка */
+  --ink-hover: #3f3f46;
+  --ink-foreground: #ffffff;
+  --footer: #303030;
+  --footer-foreground: #ffffff;
+
+  --success: #16803c;
+  --warning: #8a5a00;
+  --danger: #c81e1e;
+  --info: #0b63ce;
+
+  --font-text: var(--font-ui, "Onest"), "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif, var(--font-emoji, sans-serif);
+  --font-heading: var(--font-title, "Unbounded"), "Unbounded", var(--font-ui, "Onest"), "Onest", system-ui, sans-serif, var(--font-emoji, sans-serif);
+}
+
+.dark {
+  --brand-strong: #ff8a3d;
+  --brand-deep: #d35603;
+  --background: #1e1e1e;
+  --foreground: #f5f5f5;
+  --muted-foreground: #9f9fa9;
+  --surface: #262626;
+  --surface-2: #303030;
+  --popover: #262626;
+  --border: rgb(255 255 255 / 0.15);
+  --ink: #3f3f46;
+  --ink-hover: #52525c;
+  --success: #5fd38d;
+  --warning: #f0c264;
+  --danger: #ff8a8a;
+  --info: #8ab8ff;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-popover: var(--popover);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-sans: var(--font-text);
+  --font-display: var(--font-heading);
+  --radius-field: 8px;
+  --radius-window: 16px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #fff;
+  }
+}
+
+/* Заголовок */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Оранжевый градиент в заголовке первого экрана */
+@utility text-brand-gradient {
+  background: linear-gradient(to bottom right, var(--brand-deep), var(--brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Поля страницы: 8, 16, 24, 32 */
+@utility page-gutter {
+  padding-inline: 8px;
+  @media (width >= 48rem) { padding-inline: 16px; }
+  @media (width >= 64rem) { padding-inline: 24px; }
+  @media (width >= 80rem) { padding-inline: 32px; }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* В Unbounded нет қ, ғ, ҳ: узбекская кириллица в заголовках набирается Onest */
+.type-display:lang(uz-Cyrl) {
+  font-family: var(--font-text);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

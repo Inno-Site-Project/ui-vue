@@ -1,0 +1,23 @@
+{
+  "name": "@innomart/corporate-ui-vue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "InnoMart Corporate UI для Vue 3: квадратный корпоративный стиль innomart.uz для сайтов компаний. Компоненты на Reka UI с готовым CSS, без Tailwind, светлая и тёмная тема",
+  "keywords": ["vue", "components", "design-system", "reka-ui", "innomart"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Inno-Site-Project/ui-vue.git", "directory": "packages/corporate-ui" },
+  "homepage": "https://inno-site-project.github.io/ui-docs/",
+  "bugs": { "url": "https://github.com/Inno-Site-Project/ui-vue/issues" },
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@lucide/vue": "^1.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "reka-ui": "^2.13.0",
+    "tailwind-merge": "^3.5.0"
+  },
+  "peerDependencies": { "vue": ">=3.5" },
+  "innomart": { "prefix": "q", "varPrefix": "ic" }
+}

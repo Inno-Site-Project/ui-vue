@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@innomart/ui-vue": ["../packages/ui/package/dist/index.d.ts"],
+      "@innomart/corporate-ui-vue": ["../packages/corporate-ui/package/dist/index.d.ts"],
+      "@innomart/*/styles.css": ["./main.js"]
+    }
+  },
+  "include": ["*.vue"]
+}

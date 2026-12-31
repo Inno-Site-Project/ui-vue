@@ -1,0 +1,282 @@
+/* Собрано из uikit/tokens командой npm run build. Руками не править. */
+/*
+ * InnoMart UI — единые токены продуктов InnoMart
+ * (Inno-ID, Inno-CRM, Inno-Site консоль и все следующие продукты).
+ *
+ * Вид утверждён 30.12.2026: серый фон, белые карточки со скруглением 28,
+ * чёрная главная кнопка, оранжевый только для акцентов, шрифты Unbounded (заголовки, названия, крупные суммы) и Onest.
+ * Числа ниже и есть источник вида: в компонентах своих цветов нет.
+ *
+ * Для сайтов компаний есть вторая библиотека: @innomart/corporate-ui (квадратный вид innomart.uz).
+ *
+ * Подключение исходников в монорепозитории (Tailwind v4):
+ *   @import "tailwindcss";
+ *   @import "tw-animate-css";
+ *   @import "@innomart/ui-vue/styles/tokens.css";
+ * и @source на папку src этого пакета. Пакету npm Tailwind не нужен: scripts/atomic.mjs собирает готовый CSS,
+ * а переменные ниже получают там приставку --iu-.
+ * Шрифты: Onest 400–700 (@fontsource или Google Fonts, переменная --font-ui) и Unbounded 600 (--font-title), или Google Fonts.
+ * Заголовок и крупная сумма: класс type-display.
+ */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Главная кнопка, активная вкладка, отмеченный пункт */
+  --primary: #17171a;
+  --primary-hover: #34343a;
+  --primary-foreground: #ffffff;
+
+  /* Бренд */
+  --brand: #fe6703;                 /* обложки, переключатели, счётчики, графики */
+  --brand-hover: #ea5c00;
+  --brand-foreground: #1c0b00;      /* текст на оранжевом (7:1) */
+  --brand-soft: #ffe6d5;
+  --brand-soft-foreground: #b34000; /* текст на brand-soft, ссылки */
+
+  /* Поверхности */
+  --background: #eff0f3;            /* фон страницы и боковых окон */
+  --foreground: #17171a;
+  --foreground-2: #3d3d44;
+  --muted-foreground: #5d5d65;      /* подписи (5.7:1 на фоне) */
+  --card: #ffffff;
+  --popover: #ffffff;
+  --surface: #eff0f3;               /* плашка внутри карточки, наведение на строку */
+  --surface-2: #e3e4e9;             /* вторичная кнопка, метка, дорожка */
+  --border: #e3e4e9;
+  --border-strong: #c9cad2;
+  --edge: #8b8b95;                  /* контур чекбокса, выключенный переключатель */
+  --input: #e3e4e9;
+  --ring: #17171a;
+  --overlay: rgba(16, 16, 18, 0.42);
+
+  /* Узоры на карточке и фоне */
+  --pattern-line: #dcdde3;
+  --pattern-soft: #ffd3b5;
+
+  /* Статусы: основной цвет + мягкий фон (все проходят 4.5:1) */
+  --success: #087050;
+  --success-soft: #d6f0e4;
+  --warning: #7a5300;
+  --warning-soft: #ffedc2;
+  --danger: #c8193c;
+  --danger-soft: #ffe1e6;
+  --info: #2146b8;
+  --info-soft: #dfe6ff;
+
+  --sidebar: var(--background);
+  --sidebar-2: var(--surface-2);
+  --sidebar-foreground: var(--muted-foreground);
+  --sidebar-muted: var(--muted-foreground);
+  --sidebar-border: var(--border);
+
+  /* Форма */
+  --radius-xs: 8px;    /* kbd, чекбокс, метка */
+  --radius: 14px;      /* кнопка, поле, пункт меню */
+  --radius-lg: 16px;   /* вкладка, группа кнопок */
+  --radius-xl: 20px;   /* плашка внутри карточки, выпадающее меню */
+  --radius-2xl: 28px;  /* карточка, таблица, окно */
+
+  --shadow-xs: 0 1px 2px rgba(16, 16, 18, 0.08);
+  --shadow-pop: 0 18px 50px rgba(16, 16, 18, 0.2);
+  --shadow-modal: 0 24px 64px rgba(16, 16, 18, 0.24);
+
+  --font-sans: var(--font-ui, "Onest"), "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif, var(--font-emoji, sans-serif);
+  --font-display: var(--font-title, "Unbounded"), "Unbounded", var(--font-ui, "Onest"), "Onest", system-ui, sans-serif, var(--font-emoji, sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace, var(--font-emoji, sans-serif);
+}
+
+.dark {
+  --primary: #f5f5f7;
+  --primary-hover: #d9d9df;
+  --primary-foreground: #17171a;
+
+  --brand-hover: #ff7d26;
+  --brand-soft: #43240f;
+  --brand-soft-foreground: #ff9a5c;
+
+  --background: #101012;
+  --foreground: #f5f5f7;
+  --foreground-2: #d4d4da;
+  --muted-foreground: #a5a6b0;
+  --card: #1c1c20;
+  --popover: #1c1c20;
+  --surface: #29292f;
+  --surface-2: #303037;
+  --border: #2f2f36;
+  --border-strong: #45454e;
+  --edge: #75757f;
+  --input: #2f2f36;
+  --ring: #f5f5f7;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --pattern-line: #34343c;
+  --pattern-soft: #7a3f18;
+
+  --success: #5fd3a2;
+  --success-soft: #11382b;
+  --warning: #f0c264;
+  --warning-soft: #3d2f0e;
+  --danger: #ff8597;
+  --danger-soft: #4a1822;
+  --info: #a9bbff;
+  --info-soft: #222c52;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-field: var(--field);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-control-on: var(--control-on);
+  --color-control-on-foreground: var(--control-on-foreground);
+  --color-edge: var(--edge);
+  --color-overlay: var(--overlay);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-2: var(--foreground-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-2: var(--sidebar-2);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  /* Кегли крупнее стандартных: 13, 15, 16 */
+  --text-xs: 13px;
+  --text-xs--line-height: 18px;
+  --text-sm: 15px;
+  --text-sm--line-height: 21px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --shadow-xs: var(--shadow-xs);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-modal: var(--shadow-modal);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  /* Поля и вторичные кнопки меняют фон по месту: на сером фоне страницы они белые,
+     внутри белой карточки серые. Классы bg-field, bg-control, bg-control-on.
+     Плашка bg-field внутри карточки серая, а поля и кнопки на ней снова белые. */
+  .bg-field > * {
+    --field: var(--in-field);
+    --control: var(--in-control);
+    --control-on: var(--in-control-on);
+    --control-on-foreground: var(--in-control-on-foreground);
+  }
+  :root,
+  .dark,
+  .bg-background,
+  .bg-surface,
+  .bg-surface-2 {
+    --field: var(--card);
+    --control: var(--card);
+    --control-hover: color-mix(in srgb, var(--card) 55%, var(--surface-2));
+    --control-on: var(--primary);
+    --control-on-foreground: var(--primary-foreground);
+    --in-field: var(--surface);
+    --in-control: var(--surface-2);
+    --in-control-on: var(--card);
+    --in-control-on-foreground: var(--foreground);
+  }
+  .bg-card,
+  .bg-popover {
+    --field: var(--surface);
+    --control: var(--surface-2);
+    --control-hover: color-mix(in srgb, var(--surface-2) 82%, var(--foreground));
+    --control-on: var(--card);
+    --control-on-foreground: var(--foreground);
+    --in-field: var(--card);
+    --in-control: var(--card);
+    --in-control-on: var(--primary);
+    --in-control-on-foreground: var(--primary-foreground);
+  }
+  html,
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--foreground);
+  }
+}
+
+/* Заголовки, названия и крупные суммы */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* В Unbounded нет қ, ғ, ҳ: узбекская кириллица в заголовках набирается Onest 700 */
+.type-display:lang(uz-Cyrl) {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Телефон: выпадающее меню становится нижним окном */
+@media (max-width: 639px) {
+  [data-reka-popper-content-wrapper]:has(> [data-phone-sheet]) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    min-width: 100% !important;
+  }
+  [data-phone-sheet] {
+    width: 100% !important;
+    max-height: 80dvh;
+    overflow-y: auto;
+    border-radius: 28px 28px 0 0 !important;
+    padding: 16px 12px 28px !important;
+    box-shadow: 0 0 0 100vmax var(--overlay) !important;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
